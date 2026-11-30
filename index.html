@@ -432,51 +432,43 @@
             </div>
         </div>
     </section>
-<!-- CASE SECTION -->
-<section id="case-parking" style="padding:60px 20px;max-width:800px;margin:0 auto">
-  <h2 style="color:#ff2d55;font-family:'Courier New',monospace;font-size:1.4rem;margin-bottom:30px">// КЕЙС: ДОМЕН НА ПАРОКОВКЕ</h2>
-  
-  <div style="border:1px solid #2a2a35;padding:24px;background:#0d0d14">
-    <p style="color:#9a9aaa;font-family:'Courier New',monospace;font-size:.85rem;margin-bottom:16px">
-      <span style="color:#ff2d55">КЛИЕНТ:</span> сам CyberSLA<br>
-      <span style="color:#ff2d55">СРОК:</span> 6 часов (22:00 → 04:00)<br>
-      <span style="color:#ff2d55">БЮДЖЕТ:</span> 2₽ (домен) + 0₽ (хостинг GitHub Pages)
-    </p>
+<!-- CASE SECTION (COMPACT) -->
+<section id="case-parking" style="padding:40px 20px;max-width:800px;margin:0 auto">
+  <details style="border:1px solid #2a2a35;background:#0d0d14">
+    <summary style="cursor:pointer;padding:20px 24px;font-family:'Courier New',monospace">
+      <span style="color:#ff2d55;font-weight:bold">// КЕЙС: МЫ НЕ БРОСАЕМ ДОМЕН НА ПАРКОВКЕ</span>
+      <span style="color:#6a6a7a;font-size:.8rem;margin-left:12px">6 часов · 2₽ · 0₽/мес хостинг</span>
+    </summary>
+    
+    <div style="padding:0 24px 24px">
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ СИТУАЦИЯ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        Купили домен cybersla.ru. GitHub ругается на DNS, reg.ru показывает заглушку "домен припаркован". В 3 часа ночи было желание всё бросить.
+      </p>
 
-    <h3 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:1rem;margin:20px 0 10px">[ ПРОБЛЕМА ]</h3>
-    <p style="color:#9a9aaa;line-height:1.7">
-      Куплен домен cybersla.ru, сайт на GitHub Pages не открывается. 
-      GitHub ругается на DNS, reg.ru показывает заглушку "домен припаркован". 
-      Клиент готов был бросить и уйти на платный хостинг.
-    </p>
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ ДИАГНОСТИКА ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        nslookup и curl показали: DNS отдаёт IP GitHub, но парковка reg.ru перехватывала трафик. GitHub UI кэшировал ошибку.
+      </p>
 
-    <h3 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:1rem;margin:20px 0 10px">[ ДИАГНОСТИКА ]</h3>
-    <p style="color:#9a9aaa;line-height:1.7">
-      nslookup и curl показали: DNS отдаёт правильные IP GitHub, 
-      но браузер получает заглушку reg.ru. Корень — парковка домена 
-      перехватывала трафик до того, как запрос доходил до GitHub. 
-      GitHub UI кэшировал ошибку и не видел реального состояния.
-    </p>
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ РЕШЕНИЕ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        Форс деплоя через GitHub Actions + ожидание TTL. Сертификат Let's Encrypt выпущен автоматически.
+      </p>
 
-    <h3 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:1rem;margin:20px 0 10px">[ РЕШЕНИЕ ]</h3>
-    <p style="color:#9a9aaa;line-height:1.7">
-      Форс деплоя через GitHub Actions + ожидание TTL. 
-      Сертификат Let's Encrypt выпущен автоматически. 
-      HTTPS активирован без ручных настроек.
-    </p>
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ РЕЗУЛЬТАТ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        <span style="color:#4ade80">✓</span> https://cybersla.ru с замком 🔒 · 
+        <span style="color:#4ade80">✓</span> Автопродление до 2027 · 
+        <span style="color:#4ade80">✓</span> 0₽/мес · 
+        <span style="color:#4ade80">✓</span> Не сдались в 4 утра
+      </p>
 
-    <h3 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:1rem;margin:20px 0 10px">[ РЕЗУЛЬТАТ ]</h3>
-    <p style="color:#9a9aaa;line-height:1.7">
-      <span style="color:#4ade80">✓</span> https://cybersla.ru с замком 🔒<br>
-      <span style="color:#4ade80">✓</span> Автопродление сертификата до 2027<br>
-      <span style="color:#4ade80">✓</span> 0₽ в месяц на хостинг<br>
-      <span style="color:#4ade80">✓</span> Клиент не ушёл к конкурентам
-    </p>
-  </div>
-
-  <p style="color:#6a6a7a;font-family:'Courier New',monospace;font-size:.8rem;margin-top:20px;text-align:center">
-    // МЫ НЕ БРОСАЕМ ДОМЕН НА ПАРКОВКЕ
-  </p>
+      <p style="color:#6a6a7a;font-family:'Courier New',monospace;font-size:.75rem;margin-top:20px;text-align:center">
+        // МЫ НЕ БРОСАЕМ ДОМЕН НА ПАРКОВКЕ — ДАЖЕ СВОЙ
+      </p>
+    </div>
+  </details>
 </section>
 <!-- END CASE -->
    <!-- FAQ SECTION -->

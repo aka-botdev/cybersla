@@ -1,604 +1,883 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CyberSLA — разработка Telegram-ботов, парсеров и веб-приложений под заказ</title>
-<meta name="description" content="CyberSLA — разработка Telegram-ботов, парсеров и веб-приложений. White-hat автоматизация под заказ.">
-<meta property="og:title" content="CyberSLA — Код. Звук. Смысл.">
-<meta property="og:description" content="Telegram-боты, парсеры, веб-приложения. Превращаем хаос в рабочий код.">
-<meta property="og:url" content="https://cybersla.ru/">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://cybersla.ru/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>CyberSLA — разработка Telegram-ботов, парсеров и веб-приложений под заказ</title>
+    <meta name="description" content="Разработка Telegram-ботов, парсеров и веб-приложений под заказ. Каталог готовых решений: от парсинга данных до магазинов и автоматизации бизнеса.">
+    <meta name="keywords" content="разработка ботов, telegram бот, парсинг данных, создание сайтов, автоматизация бизнеса, white-hat">
+    <meta name="author" content="CyberSLA">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:title" content="CyberSLA — разработка ботов и автоматизации под заказ">
+    <meta property="og:description" content="Каталог готовых white-hat решений. Превращаем хаос в рабочий код.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cybersla.ru/">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23c8102e'>◈</text></svg>">
+
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.webvisor.org/metrika/tag_ww.js?id=114268588', 'ym');
+        ym(114268588, 'init', {ssr:true, webvisor:true, trackHash:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f; --bg-soft: #12121a; --red: #c8102e; --violet: #6b2d7a;
+            --text: #d4d4d8; --dim: #6b6b7b; --glow: rgba(200, 16, 46, 0.4);
+            --terminal-green: #00ff41; --terminal-bg: #0d1117;
+        }
+        body { background: var(--bg); color: var(--text); font-family: 'Courier New', Consolas, monospace; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 60px 0; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px); pointer-events: none; }
+        .hero-content { position: relative; z-index: 2; }
+        .tag { color: var(--red); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; opacity: 0.8; }
+
+        .glitch-wrap { position: relative; display: inline-block; padding: 20px 40px; cursor: pointer; }
+        .glitch {
+            font-size: clamp(48px, 8vw, 96px); font-weight: 900; letter-spacing: -2px; line-height: 0.95;
+            margin-bottom: 24px; display: flex; gap: 0; position: relative; perspective: 1200px;
+        }
+        .letter {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff 0%, var(--red) 60%, var(--violet) 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            position: relative; opacity: 0; transform: translateY(30px) scale(0.8);
+            animation: letterAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, letterDance 2s ease-in-out infinite 2s;
+        }
+        .letter:nth-child(1) { animation-delay: 0.1s, 2s; }
+        .letter:nth-child(2) { animation-delay: 0.3s, 2s; }
+        .letter:nth-child(3) { animation-delay: 0.5s, 2s; }
+        .letter:nth-child(4) { animation-delay: 0.7s, 2s; }
+        .letter:nth-child(5) { animation-delay: 0.9s, 2s; }
+        .letter:nth-child(6) { animation-delay: 1.1s, 2s; }
+        .letter:nth-child(7) { animation-delay: 1.3s, 2s; }
+        .letter:nth-child(8) { animation-delay: 1.5s, 2s; }
+
+        @keyframes letterAppear {
+            0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes letterDance {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(5deg) scale(1.1); }
+            50% { transform: translateY(-5px) rotate(-3deg) scale(0.95); }
+            75% { transform: translateY(-20px) rotate(8deg) scale(1.05); }
+        }
+        .glitch-wrap:hover .letter { animation: spinAxis 1.2s linear infinite; }
+        .glitch-wrap:hover .letter:nth-child(odd) { animation: spinAxisReverse 0.9s linear infinite; }
+        @keyframes spinAxis { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+        @keyframes spinAxisReverse { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-360deg); } }
+
+        .scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            pointer-events: none; animation: scan 1.5s linear infinite; mix-blend-mode: overlay;
+        }
+        @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        
+        .subtitle { font-size: clamp(16px, 2vw, 20px); color: var(--dim); max-width: 600px; margin-bottom: 40px; }
+        .subtitle span { color: var(--text); }
+        .cta { display: inline-block; padding: 14px 32px; background: transparent; border: 1px solid var(--red); color: var(--text); text-decoration: none; font-family: inherit; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; }
+        .cta:hover { background: var(--red); box-shadow: 0 0 30px var(--glow); color: #fff; }
+        section { padding: 100px 0; position: relative; z-index: 2; }
+        .section-title { font-size: 14px; color: var(--red); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; }
+        .section-heading { font-size: clamp(28px, 4vw, 42px); margin-bottom: 60px; color: #fff; font-weight: 700; }
+        .services { background: var(--bg-soft); border-top: 1px solid rgba(200,16,46,0.2); border-bottom: 1px solid rgba(107,45,122,0.2); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .card { padding: 32px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+        .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 10px 40px rgba(200,16,46,0.15); }
+        .card-num { font-size: 48px; font-weight: 900; color: var(--violet); opacity: 0.4; margin-bottom: 16px; }
+        .card h3 { font-size: 22px; margin-bottom: 12px; color: #fff; }
+        .card p { color: var(--dim); font-size: 15px; }
+        .bots { background: var(--bg); }
+        .bot-item { padding: 28px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-left: 3px solid var(--violet); transition: all 0.3s; cursor: pointer; }
+        .bot-item:hover { border-left-color: var(--red); background: rgba(200,16,46,0.05); }
+        .bot-item.active { border-left-color: var(--red); background: rgba(200,16,46,0.08); }
+        .bot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 12px; }
+        .bot-name { font-size: 20px; color: #fff; font-weight: 700; }
+        .bot-status { font-size: 12px; color: var(--red); letter-spacing: 2px; text-transform: uppercase; }
+        .bot-desc { color: var(--dim); font-size: 15px; margin-bottom: 16px; }
+        .bot-details { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s ease; opacity: 0; }
+        .bot-item.active .bot-details { max-height: 500px; opacity: 1; margin-top: 16px; }
+        .feature-list { list-style: none; padding: 0; margin-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 12px; }
+        .feature-list li { margin-bottom: 8px; font-size: 14px; color: var(--dim); padding-left: 16px; position: relative; line-height: 1.4; }
+        .feature-list li::before { content: '›'; position: absolute; left: 0; color: var(--red); font-weight: 900; font-size: 16px; top: -1px; }
+        .category-header { 
+            font-size: 16px; color: var(--violet); letter-spacing: 3px; text-transform: uppercase; 
+            margin: 40px 0 20px 0; padding-bottom: 8px; border-bottom: 1px solid rgba(107,45,122,0.3);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .category-header:hover { color: var(--red); }
+        .category-header::after { content: '▼'; font-size: 12px; transition: transform 0.3s; }
+        .category-header.collapsed::after { transform: rotate(-90deg); }
+        .category-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; transition: all 0.3s; }
+        .category-content.hidden { display: none; }
+        .music { background: var(--bg-soft); text-align: center; border-top: 1px solid rgba(107,45,122,0.2); }
+        .music-block { max-width: 700px; margin: 0 auto; }
+        .music-desc { font-size: 18px; color: var(--text); margin-bottom: 32px; line-height: 1.7; }
+        .music-cta { display: inline-block; padding: 16px 40px; background: var(--violet); color: #fff; text-decoration: none; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; border: 1px solid var(--violet); }
+        .music-cta:hover { background: transparent; box-shadow: 0 0 30px rgba(107,45,122,0.4); }
+        .philosophy { text-align: center; padding: 120px 0; }
+        .philosophy blockquote { font-size: clamp(20px, 3vw, 28px); font-style: italic; color: var(--text); max-width: 800px; margin: 0 auto; line-height: 1.5; position: relative; padding: 40px 0; }
+        .philosophy blockquote::before, .philosophy blockquote::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--red), transparent); }
+        .philosophy blockquote::before { top: 0; } .philosophy blockquote::after { bottom: 0; }
+        .contact { background: var(--bg); text-align: center; }
+        .contact-links { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+        .contact-link { display: inline-block; padding: 16px 32px; background: transparent; border: 1px solid var(--red); color: var(--text); text-decoration: none; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; }
+        .contact-link:hover { background: var(--red); box-shadow: 0 0 30px var(--glow); color: #fff; }
+        footer { padding: 40px 0; text-align: center; color: var(--dim); font-size: 13px; border-top: 1px solid rgba(255,255,255,0.05); position: relative; z-index: 2; }
+        footer .sig { color: var(--red); }
+        .privacy-link { color: var(--dim); text-decoration: none; margin-top: 16px; display: inline-block; transition: all 0.2s; cursor: pointer; }
+        .privacy-link:hover { color: var(--terminal-green); text-shadow: 0 0 8px var(--terminal-green); }
+
+        .shadow-btn { 
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; 
+            border-radius: 50%; background: var(--red); border: 2px solid var(--violet); 
+            color: #fff; font-size: 24px; cursor: pointer; z-index: 10000; 
+            display: flex; align-items: center; justify-content: center; 
+            box-shadow: 0 0 10px var(--glow); transition: all 0.3s; animation: pulse 2s infinite; 
+        }
+        .shadow-btn:hover { transform: scale(1.1); }
+        .shadow-btn.active { background: var(--violet); }
+        @keyframes pulse { 
+            0%, 100% { box-shadow: 0 0 10px var(--glow); } 
+            50% { box-shadow: 0 0 20px var(--glow); } 
+        }
+        
+        .shadow-window { 
+            position: fixed; bottom: 30px; right: 110px; 
+            width: 380px; height: 480px; max-height: calc(100vh - 60px); 
+            background: var(--terminal-bg); border: 2px solid var(--red);
+            box-shadow: 0 0 20px rgba(200,16,46,0.5), inset 0 0 20px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.9);
+            z-index: 9998; display: flex; flex-direction: column; overflow: hidden;
+            opacity: 0; transform: translateX(20px) scale(0.9); filter: blur(10px);
+            pointer-events: none; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .shadow-window::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,65,0.03) 2px, rgba(0,255,65,0.03) 4px);
+            pointer-events: none; z-index: 10;
+        }
+        .shadow-window.open { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); pointer-events: all; }
+        
+        .shadow-header { 
+            padding: 12px 16px; background: linear-gradient(90deg, rgba(200,16,46,0.3) 0%, rgba(107,45,122,0.3) 100%);
+            border-bottom: 2px solid var(--red); display: flex; justify-content: space-between; align-items: center;
+            position: relative; z-index: 12;
+        }
+        .shadow-header-title { 
+            color: var(--terminal-green); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; 
+            font-weight: 700; text-shadow: 0 0 10px var(--terminal-green);
+        }
+        .shadow-header-title::before { content: '> '; color: var(--red); }
+        .shadow-close { background: none; border: none; color: var(--red); font-size: 18px; cursor: pointer; font-weight: 900; }
+        .shadow-close:hover { color: #fff; text-shadow: 0 0 10px var(--red); }
+        
+        .shadow-body { 
+            flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+            position: relative; z-index: 12; background: rgba(0,0,0,0.3);
+        }
+        .shadow-msg { padding: 8px 12px; font-size: 13px; line-height: 1.4; max-width: 90%; font-family: 'Courier New', monospace; }
+        .shadow-msg.bot { 
+            background: rgba(0,255,65,0.05); border-left: 2px solid var(--terminal-green);
+            color: var(--terminal-green); align-self: flex-start; text-shadow: 0 0 5px rgba(0,255,65,0.5);
+        }
+        .shadow-msg.bot::before { content: '[ЛОГОВО] '; color: var(--red); font-weight: 700; }
+        .shadow-msg.user { 
+            background: rgba(200,16,46,0.1); border-right: 2px solid var(--red);
+            color: var(--text); align-self: flex-end; text-align: right;
+        }
+        .shadow-msg.user::before { content: '> '; color: var(--violet); }
+        
+        .shadow-options { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; position: relative; z-index: 12; }
+        .shadow-opt { 
+            padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.3);
+            color: var(--terminal-green); font-family: 'Courier New', monospace; font-size: 12px;
+            cursor: pointer; text-align: left; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .shadow-opt::before { content: '[ ] '; color: var(--red); }
+        .shadow-opt:hover { border-color: var(--terminal-green); background: rgba(0,255,65,0.1); text-shadow: 0 0 8px var(--terminal-green); }
+        .shadow-opt:hover::before { content: '[✓] '; }
+        
+        .bot-input-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; position: relative; z-index: 12; }
+        .bot-input {
+            background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,65,0.3);
+            color: var(--terminal-green); padding: 10px 12px; font-family: 'Courier New', monospace;
+            font-size: 13px; outline: none; transition: all 0.2s; width: 100%;
+        }
+        .bot-input:focus { border-color: var(--terminal-green); box-shadow: 0 0 10px rgba(0,255,65,0.3); }
+        .bot-input::placeholder { color: var(--dim); }
+        .bot-textarea { resize: vertical; min-height: 80px; }
+        .bot-submit {
+            padding: 10px 16px; background: rgba(200,16,46,0.2); border: 1px solid var(--red);
+            color: var(--red); font-family: 'Courier New', monospace; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.2s;
+        }
+        .bot-submit:hover { background: var(--red); color: #fff; box-shadow: 0 0 20px rgba(200,16,46,0.6); }
+        .bot-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .vk-link {
+            display: block; margin-top: 8px; padding: 10px 16px;
+            background: rgba(107,45,122,0.2); border: 1px solid var(--violet);
+            color: var(--violet); text-decoration: none; text-align: center;
+            font-family: 'Courier New', monospace; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 2px; transition: all 0.2s;
+        }
+        .vk-link:hover { background: var(--violet); color: #fff; box-shadow: 0 0 20px rgba(107,45,122,0.6); }
+
+        .privacy-modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); z-index: 10001;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .privacy-modal.open { opacity: 1; pointer-events: all; }
+        .privacy-content {
+            width: 90%; max-width: 600px; max-height: 80vh;
+            background: var(--terminal-bg); border: 2px solid var(--red);
+            box-shadow: 0 0 40px rgba(200,16,46,0.5), inset 0 0 20px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; overflow: hidden;
+            transform: scale(0.9); transition: transform 0.3s; position: relative;
+        }
+        .privacy-modal.open .privacy-content { transform: scale(1); }
+        .privacy-text { flex: 1; overflow-y: auto; padding: 20px; color: var(--terminal-green); font-size: 13px; line-height: 1.6; position: relative; z-index: 12; }
+        .privacy-text h3 { color: var(--red); font-size: 14px; margin: 16px 0 8px 0; text-transform: uppercase; letter-spacing: 2px; }
+        .privacy-text h3:first-child { margin-top: 0; }
+        .privacy-text p { margin-bottom: 10px; }
+        .privacy-text strong { color: #fff; }
+
+        .static-noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; opacity: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+            animation: staticFlicker 8s infinite;
+        }
+        @keyframes staticFlicker { 0%, 95%, 100% { opacity: 0; } 96%, 98% { opacity: 0.3; } 97% { opacity: 0.6; } }
+        .flicker { animation: textFlicker 3s infinite; }
+        @keyframes textFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } 52% { opacity: 0.3; } 54% { opacity: 0.9; } }
+
+        @media (max-width: 600px), (hover: none) {
+            .static-noise { display: none; }
+            .letter { animation: letterAppear 0.6s ease-out forwards !important; }
+            .scanline { animation-duration: 3s; }
+            
+            section { padding: 60px 0; } .hero { min-height: 80vh; }
+            .bot-header { flex-direction: column; align-items: flex-start; }
+            .contact-links { flex-direction: column; gap: 20px; }
+            .shadow-window { left: 15px; right: 15px; width: auto; bottom: 100px; max-height: calc(100vh - 170px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .letter { opacity: 1 !important; transform: none !important; }
+            .shadow-btn { animation: none !important; }
+            .scanline, .static-noise { display: none !important; }
+        }
+    </style>
 </head>
 <body>
 
-<h1>// SYSTEM ONLINE</h1>
-<h2>CyberSLA</h2>
-<p>Код. Звук. Смысл.</p>
-<p>Мы — гибриды. Технари с пульсом. Автоматизируем рутину, строим цифровые убежища и превращаем хаос в ритм. Только white-hat решения.</p>
-<a href="#contact">[Обсудить проект у костра →]</a>
-
-<h2>// 01 — НАВИГАЦИЯ</h2>
-<h3>Что мы делаем</h3>
-
-<div>
-  <h4>01 Архитектура кода</h4>
-  <p>Боты, парсинг публичных данных, десктопные и веб-приложения. Вытаскиваем смыслы из шума и автоматизируем рутину.</p>
-</div>
-
-<div>
-  <h4>02 Цифровые убежища</h4>
-  <p>Сайты, которые работают и чувствуются. От мрачных одностраничников до функциональных порталов.</p>
-</div>
-
-<div>
-  <h4>03 Голос и смысл</h4>
-  <p>Сценарии, тексты, музыка под ключ. Энигматика, психоделика, транс. Мы создаём нарратив.</p>
-</div>
-
-<h2>// 02 — КАТАЛОГ РЕШЕНИЙ</h2>
-<h3>Модули автоматизации (Нажми на категорию или карточку)</h3>
-
-<h3>[ 01 ] СБОР ДАННЫХ И МОНИТОРИНГ</h3>
-
-<div>
-  <h4>HARVESTER [ГОТОВ]</h4>
-  <p>Сбор публичных постов, комментариев и метаданных из VK/Telegram по ключевым словам для аналитики.</p>
-  <ul>
-    <li>Экспорт в CSV/JSON/Excel</li>
-    <li>Соблюдение правил платформ и robots.txt</li>
-    <li>Работа по расписанию</li>
-  </ul>
-</div>
-
-<div>
-  <h4>PRICE_WATCH [ГОТОВ]</h4>
-  <p>Мониторинг изменения цен на сайтах конкурентов или маркетплейсах.</p>
-  <ul>
-    <li>Мгновенные алерты в Telegram</li>
-    <li>История изменений в графике</li>
-    <li>Отслеживание наличия товара</li>
-  </ul>
-</div>
-
-<div>
-  <h4>LEAD_MAGNET [ГОТОВ]</h4>
-  <p>Легальный инструмент привлечения заявок через интерактивные квизы, лид-формы и парсинг открытых B2B-данных.</p>
-  <ul>
-    <li>Сбор данных только через Double Opt-In</li>
-    <li>Парсинг обезличенных B2B-реестров</li>
-    <li>Передача «тёплых» лидов в CRM</li>
-  </ul>
-</div>
-
-<div>
-  <h4>NEWS_HUB [ГОТОВ]</h4>
-  <p>Агрегатор новостей из заданных RSS-лент или каналов с модерацией контента.</p>
-  <ul>
-    <li>Автоперевод иностранных источников</li>
-    <li>Удаление дублей</li>
-    <li>Постинг в ваш канал</li>
-  </ul>
-</div>
-
-<div>
-  <h4>JOB_SCOUT [ГОТОВ]</h4>
-  <p>Парсер вакансий с HH.ru, Habr Career и открытых источников по заданным фильтрам.</p>
-  <ul>
-    <li>Уведомления о новых вакансиях</li>
-    <li>Сбор статистики по зарплатам</li>
-    <li>Экспорт списка компаний</li>
-  </ul>
-</div>
-
-<div>
-  <h4>UPTIME_GUARD [ГОТОВ]</h4>
-  <p>Мониторинг доступности ваших веб-сайтов и API в реальном времени.</p>
-  <ul>
-    <li>Проверка каждые 1-5 минут</li>
-    <li>Алерты при падении или ошибке 5xx</li>
-    <li>Отчет о времени безотказной работы</li>
-  </ul>
-</div>
-
-<div>
-  <h4>REVIEW_TRACKER [ГОТОВ]</h4>
-  <p>Сбор отзывов с Яндекс.Карт, 2ГИС, Avito и Ozon в единую панель.</p>
-  <ul>
-    <li>Анализ тональности (позитив/негатив)</li>
-    <li>Уведомления о новых отзывах</li>
-    <li>Экспорт для отдела качества</li>
-  </ul>
-</div>
-
-<div>
-  <h4>WEB_DIFF [ГОТОВ]</h4>
-  <p>Трекер визуальных и текстовых изменений на конкретных веб-страницах.</p>
-  <ul>
-    <li>Игнорирование динамической рекламы</li>
-    <li>Скриншоты "до" и "после"</li>
-    <li>Гибкие триггеры изменений</li>
-  </ul>
-</div>
-
-<div>
-  <h4>DATA_BRIDGE [ГОТОВ]</h4>
-  <p>Автоматическая синхронизация данных между Google Sheets, Excel и вашими системами.</p>
-  <ul>
-    <li>Двусторонняя синхронизация</li>
-    <li>Трансформация форматов на лету</li>
-    <li>Работа по расписанию или вебхуку</li>
-  </ul>
-</div>
-
-<div>
-  <h4>SENTIMENT_ANALYZER [ГОТОВ]</h4>
-  <p>Анализ эмоциональной окраски комментариев и упоминаний бренда.</p>
-  <ul>
-    <li>Оценка от 1 до 10</li>
-    <li>Выявление токсичных комментариев</li>
-    <li>Сводный отчет за неделю/месяц</li>
-  </ul>
-</div>
-
-<h3>[ 02 ] АВТОМАТИЗАЦИЯ И УПРАВЛЕНИЕ</h3>
-
-<div>
-  <h4>AUTO_POSTER [ГОТОВ]</h4>
-  <p>Умный планировщик и автопостинг контента в ваши собственные каналы и сообщества.</p>
-  <ul>
-    <li>Отложенный постинг с точностью до минуты</li>
-    <li>Ротация контента из базы</li>
-    <li>Автодобавление водяных знаков</li>
-  </ul>
-</div>
-
-<div>
-  <h4>SECRETARY [ГОТОВ]</h4>
-  <p>Бот-администратор для записи клиентов на услуги с интеграцией календаря.</p>
-  <ul>
-    <li>Выбор свободных слотов</li>
-    <li>Автоматические напоминания за 24ч и 1ч</li>
-    <li>Синхронизация с Google Calendar</li>
-  </ul>
-</div>
-
-<div>
-  <h4>REPORT_GENERATOR [ГОТОВ]</h4>
-  <p>Сводит данные из разных источников в красивый PDF или Excel-отчет.</p>
-  <ul>
-    <li>Настраиваемые шаблоны</li>
-    <li>Графики и диаграммы</li>
-    <li>Отправка по расписанию</li>
-  </ul>
-</div>
-
-<div>
-  <h4>FEEDBACK_LOOP [ГОТОВ]</h4>
-  <p>Система автоматического сбора обратной связи и NPS-опросов.</p>
-  <ul>
-    <li>Ненавязчивые опросы</li>
-    <li>Эскалация негативных отзывов менеджеру</li>
-    <li>Выгрузка статистики удовлетворенности</li>
-  </ul>
-</div>
-
-<div>
-  <h4>RETENTION_CORE [ГОТОВ]</h4>
-  <p>Система легальных коммуникаций с базой пользователей, давших явное согласие на получение информации (Newsletter).</p>
-  <ul>
-    <li>Встроенный центр управления подпиской (отписка в 1 клик)</li>
-    <li>Сегментация аудитории для релевантного контента</li>
-    <li>A/B тестирование и аналитика вовлеченности</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ONBOARDING_GUIDE [ГОТОВ]</h4>
-  <p>Интерактивный бот для адаптации и обучения новых сотрудников.</p>
-  <ul>
-    <li>Пошаговые инструкции и тесты</li>
-    <li>База знаний с быстрым поиском</li>
-    <li>Отчет о прогрессе обучения для HR</li>
-  </ul>
-</div>
-
-<div>
-  <h4>TASK_MASTER [ГОТОВ]</h4>
-  <p>Трекер задач и дедлайнов прямо в Telegram с делегированием.</p>
-  <ul>
-    <li>Создание задач голосом или текстом</li>
-    <li>Назначение исполнителей</li>
-    <li>Напоминания о горящих дедлайнах</li>
-  </ul>
-</div>
-
-<div>
-  <h4>RESOURCE_BOOKER [ГОТОВ]</h4>
-  <p>Система бронирования внутренних ресурсов: переговорок, оборудования, автомобилей.</p>
-  <ul>
-    <li>Проверка занятости в реальном времени</li>
-    <li>Уведомления о конфликтах бронирования</li>
-    <li>Журнал использования</li>
-  </ul>
-</div>
-
-<div>
-  <h4>PROMO_ENGINE [ГОТОВ]</h4>
-  <p>Генератор и валидатор уникальных промокодов и скидочных купонов.</p>
-  <ul>
-    <li>Одноразовые или многоразовые коды</li>
-    <li>Ограничение по времени или количеству</li>
-    <li>Интеграция с кассой</li>
-  </ul>
-</div>
-
-<div>
-  <h4>POLYGLOT [ГОТОВ]</h4>
-  <p>Автоматический перевод сообщений в мультиязычных чатах или переписке.</p>
-  <ul>
-    <li>Поддержка 50+ языков</li>
-    <li>Сохранение форматирования</li>
-    <li>Словарь пользовательских терминов</li>
-  </ul>
-</div>
-
-<h3>[ 03 ] МОДЕРАЦИЯ И БЕЗОПАСНОСТЬ</h3>
-
-<div>
-  <h4>GATEKEEPER [ГОТОВ]</h4>
-  <p>Умный фильтр для чатов: блокирует спам, мат, ссылки и флуд.</p>
-  <ul>
-    <li>Настраиваемые черные списки</li>
-    <li>Защита от рейдов и ботоводов</li>
-    <li>Тихий режим (удаление без бана)</li>
-  </ul>
-</div>
-
-<div>
-  <h4>CAPTCHA_GUARD [ГОТОВ]</h4>
-  <p>Система приветствия с проверкой на человечность для новых участников.</p>
-  <ul>
-    <li>Кнопка, математический пример или текст</li>
-    <li>Автоматический бан при невыполнении</li>
-    <li>Логирование попыток входа</li>
-  </ul>
-</div>
-
-<div>
-  <h4>REPORT_SYSTEM [ГОТОВ]</h4>
-  <p>Система жалоб и репортов в чате с интерфейсом для модераторов.</p>
-  <ul>
-    <li>Пересылка сообщения модератору в 1 клик</li>
-    <li>История нарушений пользователя</li>
-    <li>Автоматический мут при N жалобах</li>
-  </ul>
-</div>
-
-<div>
-  <h4>VERIFIER [ГОТОВ]</h4>
-  <p>Бот для верификации пользователей через подтверждение телефона или email.</p>
-  <ul>
-    <li>Выдача роли "Проверенный" после успеха</li>
-    <li>Защита закрытых чатов от фейков</li>
-    <li>Экспорт базы верифицированных ID</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ARCHIVIST [ГОТОВ]</h4>
-  <p>Автоматическое резервное копирование истории сообщений чата.</p>
-  <ul>
-    <li>Экспорт в HTML или JSON</li>
-    <li>Сохранение медиафайлов</li>
-    <li>Работа в фоновом режиме</li>
-  </ul>
-</div>
-
-<div>
-  <h4>PHISHING_SHIELD [ГОТОВ]</h4>
-  <p>Детектор мошеннических ссылок, фишинга и скам-каналов.</p>
-  <ul>
-    <li>Проверка по базам опасных доменов</li>
-    <li>Предупреждение пользователя перед переходом</li>
-    <li>Автоудаление опасных сообщений</li>
-  </ul>
-</div>
-
-<div>
-  <h4>RAFFLE_MASTER [ГОТОВ]</h4>
-  <p>Честный рандомизатор для проведения розыгрышей и конкурсов.</p>
-  <ul>
-    <li>Проверка подписки на канал</li>
-    <li>Фильтрация ботов и накрутчиков</li>
-    <li>Публичный и прозрачный выбор победителя</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ANTI_FLOOD [ГОТОВ]</h4>
-  <p>Защита от флуда: ограничивает частоту сообщений от одного пользователя.</p>
-  <ul>
-    <li>Гибкая настройка лимита сообщений в минуту</li>
-    <li>Временный мут нарушителя</li>
-    <li>Игнор-листы для администраторов</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ROLE_MANAGER [ГОТОВ]</h4>
-  <p>Автоматическое управление ролями и правами доступа.</p>
-  <ul>
-    <li>Выдача ролей за достижение целей</li>
-    <li>Понижение прав при неактивности</li>
-    <li>Синхронизация с внешними базами</li>
-  </ul>
-</div>
-
-<div>
-  <h4>MOD_LOGGER [ГОТОВ]</h4>
-  <p>Невидимый логгер действий администраторов и модераторов в чате.</p>
-  <ul>
-    <li>Фиксация банов, мутов и удалений</li>
-    <li>Отметка времени и ID модератора</li>
-    <li>Защищенный канал только для владельцев</li>
-  </ul>
-</div>
-
-<h3>[ 04 ] E-COMMERCE И ПРОДАЖИ</h3>
-
-<div>
-  <h4>SHOP_FRONT [ГОТОВ]</h4>
-  <p>Полноценная витрина магазина внутри Telegram с корзиной и приемом оплат.</p>
-  <ul>
-    <li>Каталог товаров с фото и описаниями</li>
-    <li>Интеграция ЮKassa, Robokassa или Crypto</li>
-    <li>Оформление заказа в 3 клика</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ORDER_TRACKER [ГОТОВ]</h4>
-  <p>Бот для клиентов, позволяющий отслеживать статус их заказа.</p>
-  <ul>
-    <li>Интеграция с 1С, МойСклад или CRM</li>
-    <li>Уведомления о смене статуса</li>
-    <li>Ссылка на трек-код службы доставки</li>
-  </ul>
-</div>
-
-<div>
-  <h4>SMART_CONSULTANT [ГОТОВ]</h4>
-  <p>Интерактивный помощник по подбору товаров или услуг.</p>
-  <ul>
-    <li>Пошаговый квиз для выявления потребностей</li>
-    <li>Рекомендации с ссылками на покупку</li>
-    <li>Передача сложного запроса живому оператору</li>
-  </ul>
-</div>
-
-<div>
-  <h4>LOYALTY_CORE [ГОТОВ]</h4>
-  <p>Система программ лояльности и накопительных баллов.</p>
-  <ul>
-    <li>Виртуальная карта клиента</li>
-    <li>Начисление и списание бонусов</li>
-    <li>Персональные предложения на основе истории</li>
-  </ul>
-</div>
-
-<div>
-  <h4>PRE_ORDER [ГОТОВ]</h4>
-  <p>Сбор предзаказов на новые товары или услуги с листом ожидания.</p>
-  <ul>
-    <li>Уведомление о старте продаж первым в очереди</li>
-    <li>Сбор предоплаты или заморозка средств</li>
-    <li>Аналитика спроса до запуска</li>
-  </ul>
-</div>
-
-<div>
-  <h4>INVOICE_GEN [ГОТОВ]</h4>
-  <p>Автоматическая генерация счетов и чеков для самозанятых и ИП.</p>
-  <ul>
-    <li>Подстановка реквизитов из шаблона</li>
-    <li>Отправка PDF-файла в чат</li>
-    <li>Регистрация чека в ФНС</li>
-  </ul>
-</div>
-
-<div>
-  <h4>REVIEW_BONUS [ГОТОВ]</h4>
-  <p>Система поощрения клиентов за честную обратную связь на внешних площадках.</p>
-  <ul>
-    <li>Выдача бонуса за факт оставления отзыва (независимо от оценки)</li>
-    <li>Проверка наличия отзыва по ссылке</li>
-    <li>Автоматизация выдачи приза</li>
-  </ul>
-</div>
-
-<div>
-  <h4>REFERRAL_ENGINE [ГОТОВ]</h4>
-  <p>Партнерская программа с трекингом приглашенных пользователей.</p>
-  <ul>
-    <li>Уникальные реферальные ссылки</li>
-    <li>Прозрачная статистика для партнера</li>
-    <li>Автоматическое начисление вознаграждения</li>
-  </ul>
-</div>
-
-<div>
-  <h4>AUCTION_HOUSE [ГОТОВ]</h4>
-  <p>Проведение аукционов и ставок на товары или услуги в чате.</p>
-  <ul>
-    <li>Автоматическое продление времени при ставке</li>
-    <li>Уведомление о перебивке ставки</li>
-    <li>Определение победителя и выставление счета</li>
-  </ul>
-</div>
-
-<div>
-  <h4>STOCK_SYNC [ГОТОВ]</h4>
-  <p>Синхронизация остатков на складе с ботом.</p>
-  <ul>
-    <li>Обновление каждые N минут</li>
-    <li>Авто-скрытие товаров с нулевым остатком</li>
-    <li>Уведомление менеджера о критическом остатке</li>
-  </ul>
-</div>
-
-<h3>[ 05 ] КРЕАТИВ, МЕДИА И УТИЛИТЫ</h3>
-
-<div>
-  <h4>COPYWRITER_AI [ГОТОВ]</h4>
-  <p>Генерация описаний товаров, постов для соцсетей или заголовков.</p>
-  <ul>
-    <li>Настройка тональности</li>
-    <li>Проверка на уникальность</li>
-    <li>Пакетная генерация</li>
-  </ul>
-</div>
-
-<div>
-  <h4>MEDIA_FORGE [ГОТОВ]</h4>
-  <p>Конвертер медиафайлов: аудио в текст, видео в GIF, сжатие изображений.</p>
-  <ul>
-    <li>Поддержка популярных форматов</li>
-    <li>Пакетная обработка</li>
-    <li>Удаление водяных знаков (базовое)</li>
-  </ul>
-</div>
-
-<div>
-  <h4>IDEA_SPARK [ГОТОВ]</h4>
-  <p>Бот-планировщик контента, идеи для постов, сторис и видео.</p>
-  <ul>
-    <li>Адаптация под нишу бизнеса</li>
-    <li>Привязка к инфоповодам и праздникам</li>
-    <li>Экспорт плана в таблицу</li>
-  </ul>
-</div>
-
-<div>
-  <h4>QR_BUILDER [ГОТОВ]</h4>
-  <p>Генератор стильных QR-кодов и цифровых визиток по шаблону.</p>
-  <ul>
-    <li>Добавление логотипа в центр</li>
-    <li>Выбор цветовой схемы</li>
-    <li>Отслеживание количества сканирований</li>
-  </ul>
-</div>
-
-<div>
-  <h4>VISUAL_POLL [ГОТОВ]</h4>
-  <p>Создание опросов и квизов с визуальными вариантами ответов.</p>
-  <ul>
-    <li>Повышение вовлеченности за счет визуала</li>
-    <li>Мгновенная статистика по вариантам</li>
-    <li>Экспорт результатов</li>
-  </ul>
-</div>
-
-<div>
-  <h4>SLAMEDIA_DJ [ГОТОВ]</h4>
-  <p>Музыкальный бот: поиск треков, создание плейлистов по настроению.</p>
-  <ul>
-    <li>Интеграция с VK Music или Яндекс.Музыкой</li>
-    <li>Генерация фоновых эмбиент-треков (AI)</li>
-    <li>Шеринг плейлистов в один клик</li>
-  </ul>
-</div>
-
-<div>
-  <h4>ANON_LETTERS [ГОТОВ]</h4>
-  <p>Бот для приема анонимных вопросов, отзывов или признаний.</p>
-  <ul>
-    <li>Полная анонимность отправителя</li>
-    <li>Модерация контента перед публикацией</li>
-    <li>Возможность ответить анонимно</li>
-  </ul>
-</div>
-
-<div>
-  <h4>CRYPTO_WATCH [ГОТОВ]</h4>
-  <p>Трекер курсов валют и криптовалют с алертами (носит исключительно информационный характер).</p>
-  <ul>
-    <li>Данные с Binance, Bybit, ЦБ РФ</li>
-    <li>Графики изменений за 24ч</li>
-    <li>Мгновенные push-уведомления</li>
-  </ul>
-</div>
-
-<div>
-  <h4>MEMORY_KEEPER [ГОТОВ]</h4>
-  <p>Умный планировщик напоминаний о важных датах и продлении подписок.</p>
-  <ul>
-    <li>Импорт дат из таблицы</li>
-    <li>Каскадные напоминания (за неделю, за день)</li>
-    <li>Шаблоны поздравительных сообщений</li>
-  </ul>
-</div>
-
-<div>
-  <h4>CUSTOM_PROTOCOL [ОЖИДАНИЕ ТЗ]</h4>
-  <p>У тебя есть специфическая задача? Мы спроектируем архитектуру с нуля.</p>
-  <ul>
-    <li>Анализ твоей бизнес-рутины</li>
-    <li>Проектирование уникальной логики</li>
-    <li>Превращаем хаос в рабочий код</li>
-  </ul>
-</div>
-
-<h2>// 03 — ЗВУК</h2>
-<h3>Slamedia</h3>
-<p>Музыкальные эксперименты на стыке энигматики, психоделики и транса. Атмосферные саундскейпы, нарративные треки.</p>
-<p>Слушай в нашем сообществе VK.</p>
-<a href="https://vk.com/slamedia">[Перейти в Slamedia →]</a>
-
-<h2>// 04 — ФИЛОСОФИЯ</h2>
-<h3>Нет чёткого ТЗ? Это нормально.</h3>
-<p>Мы структурируем хаос и превратим его в техническое задание. Главное — замысел.</p>
-
-<h2>// 05 — СВЯЗЬ</h2>
-<h3>Напиши в логово</h3>
-<a href="mailto:veterok.breez2024@gmail.com">[Email →]</a>
-<a href="https://vk.com/veter_ok_breeze">[VK →]</a>
-
-<footer>
-<p>© 2026 CyberSLA // Код. Звук. Смысл. White-hat only.</p>
-<a href="#privacy">[ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ]</a>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114268588" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <div class="static-noise"></div>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="tag">// SYSTEM ONLINE</div>
+            <div class="glitch-wrap">
+                <h1 class="glitch">
+                    <span class="letter" data-char="C">C</span>
+                    <span class="letter" data-char="y">y</span>
+                    <span class="letter" data-char="b">b</span>
+                    <span class="letter" data-char="e">e</span>
+                    <span class="letter" data-char="r">r</span>
+                    <span class="letter" data-char="S">S</span>
+                    <span class="letter" data-char="L">L</span>
+                    <span class="letter" data-char="A">A</span>
+                </h1>
+                <div class="scanline"></div>
+            </div>
+            <p class="subtitle"><span>Код. Звук. Смысл.</span><br>Мы — гибриды. Технари с пульсом. Автоматизируем рутину, строим цифровые убежища и превращаем хаос в ритм. Только white-hat решения.</p>
+            <a href="#contact" class="cta">Обсудить проект у костра →</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-title">// 01 — НАВИГАЦИЯ</div>
+            <h2 class="section-heading flicker">Что мы делаем</h2>
+            <div class="grid">
+                <div class="card"><div class="card-num">01</div><h3>Архитектура кода</h3><p>Боты, парсинг публичных данных, десктопные и веб-приложения. Вытаскиваем смыслы из шума и автоматизируем рутину.</p></div>
+                <div class="card"><div class="card-num">02</div><h3>Цифровые убежища</h3><p>Сайты, которые работают и чувствуются. От мрачных одностраничников до функциональных порталов.</p></div>
+                <div class="card"><div class="card-num">03</div><h3>Голос и смысл</h3><p>Сценарии, тексты, музыка под ключ. Энигматика, психоделика, транс. Мы создаём нарратив.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bots">
+        <div class="container">
+            <div class="section-title">// 02 — КАТАЛОГ РЕШЕНИЙ</div>
+            <h2 class="section-heading flicker">Модули автоматизации (Нажми на категорию или карточку)</h2>
+            
+            <div class="category-header collapsed" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.classList.toggle('hidden');">[ 01 ] СБОР ДАННЫХ И МОНИТОРИНГ</div>
+            <div class="category-content hidden">
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">HARVESTER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Сбор публичных постов, комментариев и метаданных из VK/Telegram по ключевым словам для аналитики.</div><div class="bot-details"><ul class="feature-list"><li>Экспорт в CSV/JSON/Excel</li><li>Соблюдение правил платформ и robots.txt</li><li>Работа по расписанию</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">PRICE_WATCH</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Мониторинг изменения цен на сайтах конкурентов или маркетплейсах.</div><div class="bot-details"><ul class="feature-list"><li>Мгновенные алерты в Telegram</li><li>История изменений в графике</li><li>Отслеживание наличия товара</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">LEAD_MAGNET</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Легальный инструмент привлечения заявок через интерактивные квизы, лид-формы и парсинг открытых B2B-данных.</div><div class="bot-details"><ul class="feature-list"><li>Сбор данных только через Double Opt-In</li><li>Парсинг обезличенных B2B-реестров</li><li>Передача «тёплых» лидов в CRM</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">NEWS_HUB</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Агрегатор новостей из заданных RSS-лент или каналов с модерацией контента.</div><div class="bot-details"><ul class="feature-list"><li>Автоперевод иностранных источников</li><li>Удаление дублей</li><li>Постинг в ваш канал</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">JOB_SCOUT</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Парсер вакансий с HH.ru, Habr Career и LinkedIn по заданным фильтрам.</div><div class="bot-details"><ul class="feature-list"><li>Уведомления о новых вакансиях</li><li>Сбор статистики по зарплатам</li><li>Экспорт списка компаний</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">UPTIME_GUARD</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Мониторинг доступности ваших веб-сайтов и API в реальном времени.</div><div class="bot-details"><ul class="feature-list"><li>Проверка каждые 1-5 минут</li><li>Алерты при падении или ошибке 5xx</li><li>Отчет о времени безотказной работы</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">REVIEW_TRACKER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Сбор отзывов с Яндекс.Карт, 2ГИС, Avito и Ozon в единую панель.</div><div class="bot-details"><ul class="feature-list"><li>Анализ тональности (позитив/негатив)</li><li>Уведомления о новых отзывах</li><li>Экспорт для отдела качества</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">WEB_DIFF</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Трекер визуальных и текстовых изменений на конкретных веб-страницах.</div><div class="bot-details"><ul class="feature-list"><li>Игнорирование динамической рекламы</li><li>Скриншоты "до" и "после"</li><li>Гибкие триггеры изменений</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">DATA_BRIDGE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Автоматическая синхронизация данных между Google Sheets, Excel и вашими системами.</div><div class="bot-details"><ul class="feature-list"><li>Двусторонняя синхронизация</li><li>Трансформация форматов на лету</li><li>Работа по расписанию или вебхуку</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">SENTIMENT_ANALYZER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Анализ эмоциональной окраски комментариев и упоминаний бренда.</div><div class="bot-details"><ul class="feature-list"><li>Оценка от 1 до 10</li><li>Выявление токсичных комментариев</li><li>Сводный отчет за неделю/месяц</li></ul></div></div>
+            </div>
+
+            <div class="category-header collapsed" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.classList.toggle('hidden');">[ 02 ] АВТОМАТИЗАЦИЯ И УПРАВЛЕНИЕ</div>
+            <div class="category-content hidden">
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">AUTO_POSTER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Умный планировщик и автопостинг контента в ваши собственные каналы и сообщества.</div><div class="bot-details"><ul class="feature-list"><li>Отложенный постинг с точностью до минуты</li><li>Ротация контента из базы</li><li>Автодобавление водяных знаков</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">SECRETARY</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Бот-администратор для записи клиентов на услуги с интеграцией календаря.</div><div class="bot-details"><ul class="feature-list"><li>Выбор свободных слотов</li><li>Автоматические напоминания за 24ч и 1ч</li><li>Синхронизация с Google Calendar</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">REPORT_GENERATOR</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Сводит данные из разных источников в красивый PDF или Excel-отчет.</div><div class="bot-details"><ul class="feature-list"><li>Настраиваемые шаблоны</li><li>Графики и диаграммы</li><li>Отправка по расписанию</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">FEEDBACK_LOOP</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система автоматического сбора обратной связи и NPS-опросов.</div><div class="bot-details"><ul class="feature-list"><li>Ненавязчивые опросы</li><li>Эскалация негативных отзывов менеджеру</li><li>Выгрузка статистики удовлетворенности</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">RETENTION_CORE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система легальных коммуникаций с базой пользователей, давших явное согласие на получение информации (Newsletter).</div><div class="bot-details"><ul class="feature-list"><li>Встроенный центр управления подпиской (отписка в 1 клик)</li><li>Сегментация аудитории для релевантного контента</li><li>A/B тестирование и аналитика вовлеченности</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ONBOARDING_GUIDE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Интерактивный бот для адаптации и обучения новых сотрудников.</div><div class="bot-details"><ul class="feature-list"><li>Пошаговые инструкции и тесты</li><li>База знаний с быстрым поиском</li><li>Отчет о прогрессе обучения для HR</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">TASK_MASTER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Трекер задач и дедлайнов прямо в Telegram с делегированием.</div><div class="bot-details"><ul class="feature-list"><li>Создание задач голосом или текстом</li><li>Назначение исполнителей</li><li>Напоминания о горящих дедлайнах</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">RESOURCE_BOOKER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система бронирования внутренних ресурсов: переговорок, оборудования, автомобилей.</div><div class="bot-details"><ul class="feature-list"><li>Проверка занятости в реальном времени</li><li>Уведомления о конфликтах бронирования</li><li>Журнал использования</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">PROMO_ENGINE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Генератор и валидатор уникальных промокодов и скидочных купонов.</div><div class="bot-details"><ul class="feature-list"><li>Одноразовые или многоразовые коды</li><li>Ограничение по времени или количеству</li><li>Интеграция с кассой</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">POLYGLOT</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Автоматический перевод сообщений в мультиязычных чатах или переписке.</div><div class="bot-details"><ul class="feature-list"><li>Поддержка 50+ языков</li><li>Сохранение форматирования</li><li>Словарь пользовательских терминов</li></ul></div></div>
+            </div>
+
+            <div class="category-header collapsed" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.classList.toggle('hidden');">[ 03 ] МОДЕРАЦИЯ И БЕЗОПАСНОСТЬ</div>
+            <div class="category-content hidden">
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">GATEKEEPER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Умный фильтр для чатов: блокирует спам, мат, ссылки и флуд.</div><div class="bot-details"><ul class="feature-list"><li>Настраиваемые черные списки</li><li>Защита от рейдов и ботоводов</li><li>Тихий режим (удаление без бана)</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">CAPTCHA_GUARD</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система приветствия с проверкой на человечность для новых участников.</div><div class="bot-details"><ul class="feature-list"><li>Кнопка, математический пример или текст</li><li>Автоматический бан при невыполнении</li><li>Логирование попыток входа</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">REPORT_SYSTEM</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система жалоб и репортов в чате с интерфейсом для модераторов.</div><div class="bot-details"><ul class="feature-list"><li>Пересылка сообщения модератору в 1 клик</li><li>История нарушений пользователя</li><li>Автоматический мут при N жалобах</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">VERIFIER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Бот для верификации пользователей через подтверждение телефона или email.</div><div class="bot-details"><ul class="feature-list"><li>Выдача роли "Проверенный" после успеха</li><li>Защита закрытых чатов от фейков</li><li>Экспорт базы верифицированных ID</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ARCHIVIST</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Автоматическое резервное копирование истории сообщений чата.</div><div class="bot-details"><ul class="feature-list"><li>Экспорт в HTML или JSON</li><li>Сохранение медиафайлов</li><li>Работа в фоновом режиме</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">PHISHING_SHIELD</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Детектор мошеннических ссылок, фишинга и скам-каналов.</div><div class="bot-details"><ul class="feature-list"><li>Проверка по базам опасных доменов</li><li>Предупреждение пользователя перед переходом</li><li>Автоудаление опасных сообщений</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">RAFFLE_MASTER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Честный рандомизатор для проведения розыгрышей и конкурсов.</div><div class="bot-details"><ul class="feature-list"><li>Проверка подписки на канал</li><li>Фильтрация ботов и накрутчиков</li><li>Публичный и прозрачный выбор победителя</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ANTI_FLOOD</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Защита от флуда: ограничивает частоту сообщений от одного пользователя.</div><div class="bot-details"><ul class="feature-list"><li>Гибкая настройка лимита сообщений в минуту</li><li>Временный мут нарушителя</li><li>Игнор-листы для администраторов</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ROLE_MANAGER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Автоматическое управление ролями и правами доступа.</div><div class="bot-details"><ul class="feature-list"><li>Выдача ролей за достижение целей</li><li>Понижение прав при неактивности</li><li>Синхронизация с внешними базами</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">MOD_LOGGER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Невидимый логгер действий администраторов и модераторов в чате.</div><div class="bot-details"><ul class="feature-list"><li>Фиксация банов, мутов и удалений</li><li>Отметка времени и ID модератора</li><li>Защищенный канал только для владельцев</li></ul></div></div>
+            </div>
+
+            <div class="category-header collapsed" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.classList.toggle('hidden');">[ 04 ] E-COMMERCE И ПРОДАЖИ</div>
+            <div class="category-content hidden">
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">SHOP_FRONT</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Полноценная витрина магазина внутри Telegram с корзиной и приемом оплат.</div><div class="bot-details"><ul class="feature-list"><li>Каталог товаров с фото и описаниями</li><li>Интеграция ЮKassa, Robokassa или Crypto</li><li>Оформление заказа в 3 клика</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ORDER_TRACKER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Бот для клиентов, позволяющий отслеживать статус их заказа.</div><div class="bot-details"><ul class="feature-list"><li>Интеграция с 1С, МойСклад или CRM</li><li>Уведомления о смене статуса</li><li>Ссылка на трек-код службы доставки</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">SMART_CONSULTANT</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Интерактивный помощник по подбору товаров или услуг.</div><div class="bot-details"><ul class="feature-list"><li>Пошаговый квиз для выявления потребностей</li><li>Рекомендации с ссылками на покупку</li><li>Передача сложного запроса живому оператору</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">LOYALTY_CORE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система программ лояльности и накопительных баллов.</div><div class="bot-details"><ul class="feature-list"><li>Виртуальная карта клиента</li><li>Начисление и списание бонусов</li><li>Персональные предложения на основе истории</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">PRE_ORDER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Сбор предзаказов на новые товары или услуги с листом ожидания.</div><div class="bot-details"><ul class="feature-list"><li>Уведомление о старте продаж первым в очереди</li><li>Сбор предоплаты или заморозка средств</li><li>Аналитика спроса до запуска</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">INVOICE_GEN</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Автоматическая генерация счетов и чеков для самозанятых и ИП.</div><div class="bot-details"><ul class="feature-list"><li>Подстановка реквизитов из шаблона</li><li>Отправка PDF-файла в чат</li><li>Регистрация чека в ФНС</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">REVIEW_BONUS</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Система поощрения клиентов за честную обратную связь на внешних площадках.</div><div class="bot-details"><ul class="feature-list"><li>Выдача бонуса за факт оставления отзыва (независимо от оценки)</li><li>Проверка наличия отзыва по ссылке</li><li>Автоматизация выдачи приза</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">REFERRAL_ENGINE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Партнерская программа с трекингом приглашенных пользователей.</div><div class="bot-details"><ul class="feature-list"><li>Уникальные реферальные ссылки</li><li>Прозрачная статистика для партнера</li><li>Автоматическое начисление вознаграждения</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">AUCTION_HOUSE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Проведение аукционов и ставок на товары или услуги в чате.</div><div class="bot-details"><ul class="feature-list"><li>Автоматическое продление времени при ставке</li><li>Уведомление о перебивке ставки</li><li>Определение победителя и выставление счета</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">STOCK_SYNC</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Синхронизация остатков на складе с ботом.</div><div class="bot-details"><ul class="feature-list"><li>Обновление каждые N минут</li><li>Авто-скрытие товаров с нулевым остатком</li><li>Уведомление менеджера о критическом остатке</li></ul></div></div>
+            </div>
+
+            <div class="category-header collapsed" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.classList.toggle('hidden');">[ 05 ] КРЕАТИВ, МЕДИА И УТИЛИТЫ</div>
+            <div class="category-content hidden">
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">COPYWRITER_AI</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Генерация описаний товаров, постов для соцсетей или заголовков.</div><div class="bot-details"><ul class="feature-list"><li>Настройка тональности</li><li>Проверка на уникальность</li><li>Пакетная генерация</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">MEDIA_FORGE</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Конвертер медиафайлов: аудио в текст, видео в GIF, сжатие изображений.</div><div class="bot-details"><ul class="feature-list"><li>Поддержка популярных форматов</li><li>Пакетная обработка</li><li>Удаление водяных знаков (базовое)</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">IDEA_SPARK</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Бот-планировщик контента, идеи для постов, сторис и видео.</div><div class="bot-details"><ul class="feature-list"><li>Адаптация под нишу бизнеса</li><li>Привязка к инфоповодам и праздникам</li><li>Экспорт плана в таблицу</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">QR_BUILDER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Генератор стильных QR-кодов и цифровых визиток по шаблону.</div><div class="bot-details"><ul class="feature-list"><li>Добавление логотипа в центр</li><li>Выбор цветовой схемы</li><li>Отслеживание количества сканирований</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">VISUAL_POLL</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Создание опросов и квизов с визуальными вариантами ответов.</div><div class="bot-details"><ul class="feature-list"><li>Повышение вовлеченности за счет визуала</li><li>Мгновенная статистика по вариантам</li><li>Экспорт результатов</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">SLAMEDIA_DJ</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Музыкальный бот: поиск треков, создание плейлистов по настроению.</div><div class="bot-details"><ul class="feature-list"><li>Интеграция с VK Music или Яндекс.Музыкой</li><li>Генерация фоновых эмбиент-треков (AI)</li><li>Шеринг плейлистов в один клик</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">ANON_LETTERS</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Бот для приема анонимных вопросов, отзывов или признаний.</div><div class="bot-details"><ul class="feature-list"><li>Полная анонимность отправителя</li><li>Модерация контента перед публикацией</li><li>Возможность ответить анонимно</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">CRYPTO_WATCH</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Трекер курсов валют и криптовалют с алертами (носит исключительно информационный характер).</div><div class="bot-details"><ul class="feature-list"><li>Данные с Binance, Bybit, ЦБ РФ</li><li>Графики изменений за 24ч</li><li>Мгновенные push-уведомления</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">MEMORY_KEEPER</div><div class="bot-status">[ГОТОВ]</div></div><div class="bot-desc">Умный планировщик напоминаний о важных датах и продлении подписок.</div><div class="bot-details"><ul class="feature-list"><li>Импорт дат из таблицы</li><li>Каскадные напоминания (за неделю, за день)</li><li>Шаблоны поздравительных сообщений</li></ul></div></div>
+                <div class="bot-item" onclick="this.classList.toggle('active')"><div class="bot-header"><div class="bot-name">CUSTOM_PROTOCOL</div><div class="bot-status">[ОЖИДАНИЕ ТЗ]</div></div><div class="bot-desc">У тебя есть специфическая задача? Мы спроектируем архитектуру с нуля.</div><div class="bot-details"><ul class="feature-list"><li>Анализ твоей бизнес-рутины</li><li>Проектирование уникальной логики</li><li>Превращаем хаос в рабочий код</li></ul></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="music">
+        <div class="container">
+            <div class="section-title">// 03 — ЗВУК</div>
+            <h2 class="section-heading flicker">Slamedia</h2>
+            <div class="music-block">
+                <p class="music-desc">Музыкальные эксперименты на стыке энигматики, психоделики и транса. Атмосферные саундскейпы, нарративные треки.<br><br>Слушай в нашем сообществе VK.</p>
+                <a href="https://vk.com/slamedia" target="_blank" class="music-cta">Перейти в Slamedia →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy">
+        <div class="container">
+            <div class="section-title">// 04 — ФИЛОСОФИЯ</div>
+            <blockquote>Нет чёткого ТЗ? Это нормально.<br>Мы структурируем хаос и превратим его в техническое задание. Главное — замысел.</blockquote>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">// 05 — СВЯЗЬ</div>
+            <h2 class="section-heading flicker">Напиши в логово</h2>
+            <div class="contact-links">
+                <a href="mailto:veterok.breez2024@gmail.com" class="contact-link">Email →</a>
+                <a href="https://vk.com/veter_ok_breeze" target="_blank" class="contact-link">VK →</a>
+            </div>
+        </div>
+    </section>
+<!-- CASE SECTION (COMPACT) -->
+<section id="case-parking" style="padding:40px 20px;max-width:800px;margin:0 auto">
+  <details style="border:1px solid #2a2a35;background:#0d0d14">
+    <summary style="cursor:pointer;padding:20px 24px;font-family:'Courier New',monospace">
+      <span style="color:#ff2d55;font-weight:bold">// КЕЙС: МЫ НЕ БРОСАЕМ ДОМЕН НА ПАРКОВКЕ</span>
+      <span style="color:#6a6a7a;font-size:.8rem;margin-left:12px">6 часов · 2₽ · 0₽/мес хостинг</span>
+    </summary>
+    
+    <div style="padding:0 24px 24px">
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ СИТУАЦИЯ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        Купили домен cybersla.ru. GitHub ругается на DNS, reg.ru показывает заглушку "домен припаркован". В 3 часа ночи было желание всё бросить.
+      </p>
+
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ ДИАГНОСТИКА ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        nslookup и curl показали: DNS отдаёт IP GitHub, но парковка reg.ru перехватывала трафик. GitHub UI кэшировал ошибку.
+      </p>
+
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ РЕШЕНИЕ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        Форс деплоя через GitHub Actions + ожидание TTL. Сертификат Let's Encrypt выпущен автоматически.
+      </p>
+
+      <h4 style="color:#e0e0e8;font-family:'Courier New',monospace;font-size:.9rem;margin:16px 0 8px">[ РЕЗУЛЬТАТ ]</h4>
+      <p style="color:#9a9aaa;line-height:1.6;font-size:.9rem">
+        <span style="color:#4ade80">✓</span> https://cybersla.ru с замком 🔒 · 
+        <span style="color:#4ade80">✓</span> Автопродление до 2027 · 
+        <span style="color:#4ade80">✓</span> 0₽/мес · 
+        <span style="color:#4ade80">✓</span> Не сдались в 4 утра
+      </p>
+
+      <p style="color:#6a6a7a;font-family:'Courier New',monospace;font-size:.75rem;margin-top:20px;text-align:center">
+        // МЫ НЕ БРОСАЕМ ДОМЕН НА ПАРКОВКЕ — ДАЖЕ СВОЙ
+      </p>
+    </div>
+  </details>
+</section>
+<!-- END CASE -->
+   <!-- FAQ SECTION -->
+<section id="faq" style="padding:60px 20px;max-width:800px;margin:0 auto">
+  <h2 style="color:#ff2d55;font-family:'Courier New',monospace;font-size:1.4rem;margin-bottom:30px">// FAQ</h2>
+  
+  <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
+    <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Нарушают ли ваши модули 152-ФЗ?</summary>
+    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Нет. CyberSLA предоставляет инструмент — как браузер или таблица. Ответственность за способ использования лежит на пользователе. Если вы собираете контакты без согласия — это ваше нарушение, не наше. Мы рекомендуем консультироваться с юристом перед запуском проектов, затрагивающих персональные данные.</p>
+  </details>
+
+  <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
+    <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Что нужно для запуска модуля?</summary>
+    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">API-ключ платформы (VK, Telegram, Google), хостинг или локальный сервер, базовые знания Python. Для каждого модуля есть README с чек-листом запуска.</p>
+  </details>
+
+  <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
+    <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Можно ли использовать в коммерческом проекте?</summary>
+    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Да. Модули предоставляются как есть. Вы можете адаптировать код под свои задачи. Мы не несём ответственности за результаты использования.</p>
+  </details>
+
+  <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
+    <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Что если что-то сломается?</summary>
+    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Все модули open-source. Вы можете форкнуть репозиторий, внести правки, отправить pull request. Поддержка через Issues на GitHub.</p>
+  </details>
+
+  <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
+    <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Как получить поддержку?</summary>
+    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Откройте Issue в репозитории модуля на GitHub. Опишите проблему, приложите логи. Мы отвечаем в течение 48 часов.</p>
+  </details>
+</section>
+<!-- END FAQ -->
+    
+    <footer>
+        <div class="container">
+            <p>© 2026 <span class="sig">CyberSLA</span> // Код. Звук. Смысл. White-hat only.</p>
+            <a class="privacy-link" id="privacyLink">[ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ]</a>
 <p style="margin-top:16px;font-size:.72rem;color:#6a6a7a;line-height:1.6;text-align:center">
-CyberSLA не собирает персональные данные без вашего согласия. Данные формы (email, текст) используются только для ответа на запрос и удаляются в течение 30 дней. Обработка ПД регулируется 152-ФЗ — ответственность за способ использования модулей несёт пользователь. Запрещено использовать инструменты для спама, фишинга и сбора контактов без согласия субъектов.
-</p>
-</footer>
+CyberSLA предоставляет инструменты автоматизации. Мы не собираем, не храним и не передаём персональные данные. Обработка ПД регулируется 152-ФЗ — ответственность за способ использования несёт пользователь. Запрещено использовать модули для спама, фишинга и сбора контактов без согласия субъектов.
+</p>   
+        </div>
+    </footer>
 
-<div id="privacy">
-<h2>ПРОТОКОЛ КОНФИДЕНЦИАЛЬНОСТИ v1.0</h2>
+    <div class="privacy-modal" id="privacyModal">
+        <div class="privacy-content">
+            <div class="shadow-header">
+                <span class="shadow-header-title">ПРОТОКОЛ КОНФИДЕНЦИАЛЬНОСТИ v1.0</span>
+                <button class="shadow-close" id="privacyClose">×</button>
+            </div>
+            <div class="privacy-text">
+                <h3>// 01. ОПЕРАТОР</h3>
+                <p>Оператором персональных данных является <strong>CyberSLA</strong>. Сайт: <strong>https://cybersla.ru</strong>.</p>
+                <h3>// 02. ЧТО МЫ СОБИРАЕМ</h3>
+                <p>Через форму: <strong>email</strong> и <strong>текст сообщения</strong>. Дополнительно используется <strong>Яндекс.Метрика</strong> — анонимная статистика посещений.</p>
+                <h3>// 03. ЗАЧЕМ</h3>
+                <p>Единственная цель — ответить на твой запрос. Мы не передаём данные третьим лицам.</p>
+                <h3>// 04. СКОЛЬКО ХРАНИМ</h3>
+                <p>До момента ответа на запрос. После этого данные удаляются в течение 30 дней.</p>
+                <h3>// 05. ТВОИ ПРАВА (152-ФЗ)</h3>
+                <p>Ты имеешь право в любой момент отозвать согласие, потребовать удаления данных, написав на email в разделе «Связь».</p>
+                <h3>// 06. БЕЗОПАСНОСТЬ</h3>
+                <p>Передача данных по HTTPS. Статистика обрабатывается Яндекс.Метрикой в обезличенном виде.</p>
+                <h3>// 07. СОГЛАСИЕ</h3>
+                <p>Отправляя форму, ты даёшь согласие на обработку персональных данных в соответствии с этим протоколом и 152-ФЗ.</p>
+                <p style="margin-top: 20px; color: var(--dim); font-size: 11px;">[ ДОКУМЕНТ ДЕЙСТВУЕТ С 16.11.2026 ]</p>
+            </div>
+        </div>
+    </div>
 
-<h3>// 01. ОПЕРАТОР</h3>
-<p>Оператором персональных данных является Бутенко А.В, самозанятый (плательщик НПД), ИНН 391505357232. Сайт: https://cybersla.ru. Email для связи и отзыва согласия: veterok.breez2024@gmail.com</p>
+    <button class="shadow-btn" id="shadowBtn" title="Связаться с логовом">◈</button>
+    <div class="shadow-window" id="shadowWindow">
+        <div class="shadow-header">
+            <span class="shadow-header-title">ТЕНЬ v3.3 // ВЕБ-БОТ</span>
+            <button class="shadow-close" id="shadowClose">×</button>
+        </div>
+        <div class="shadow-body" id="shadowBody"></div>
+    </div>
 
-<h3>// 02. ЧТО МЫ СОБИРАЕМ</h3>
-<p>Через форму: email и текст сообщения. Дополнительно используется Яндекс.Метрика — анонимная статистика посещений.</p>
+    <script>
+        const btn = document.getElementById('shadowBtn');
+        const win = document.getElementById('shadowWindow');
+        const close = document.getElementById('shadowClose');
+        const body = document.getElementById('shadowBody');
+        
+        const VK_URL = 'https://vk.com/veter_ok_breeze';
+        
+        let currentStep = 0;
+        let botState = { interest: '', task: '', contact: '' };
+        let userHistory = [];
+        
+        const botFlow = [
+            { type: 'bot', text: 'Инициализация связи...\nСистема готова. Ожидаю команды.' },
+            { type: 'bot', text: 'Приветствую. Я — голос логова CyberSLA.\nРасскажи, что тебя интересует:' },
+            {
+                type: 'options',
+                field: 'interest',
+                options: [
+                    { label: 'БОТЫ И АВТОМАТИЗАЦИЯ', value: 'bots' },
+                    { label: 'САЙТ / ВЕБ-РАЗРАБОТКА', value: 'site' },
+                    { label: 'МУЗЫКА / СЦЕНАРИИ', value: 'music' },
+                    { label: 'ДРУГОЕ / НЕ ЗНАЮ', value: 'other' }
+                ]
+            },
+            { type: 'bot', textFn: (s) => `Принято: ${s.interest}.\n\nОпиши задачу в двух словах. Можно хаосом — разберёмся у костра.` },
+            { type: 'input', field: 'task', placeholder: 'Опиши задачу...', textarea: true },
+            { type: 'bot', textFn: (s) => `Понял. Задача зафиксирована.\n\nКак с тобой связаться? Email или VK.` },
+            { type: 'input', field: 'contact', placeholder: 'user@domain.com или vk.com/...', textarea: false },
+            { type: 'bot', textFn: (s) => `СИГНАЛ СФОРМИРОВАН.\n\n📌 Интерес: ${s.interest}\n📝 Задача: ${s.task}\n📧 Контакт: ${s.contact}` },
+            {
+                type: 'consent',
+                text: 'Нажимая кнопку ниже, ты даёшь согласие на обработку персональных данных в соответствии с Политикой конфиденциальности (152-ФЗ).\n\nДанные не хранятся на сервере — текст копируется в твой буфер для отправки через VK.',
+                link: '#privacy'
+            },
+            { type: 'final' }
+        ];
+        
+        function addMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.className = `shadow-msg ${type}`;
+            msg.textContent = text;
+            body.appendChild(msg);
+            body.scrollTop = body.scrollHeight;
+        }
+        
+        function addOptions(options, field) {
+            const wrap = document.createElement('div');
+            wrap.className = 'shadow-options';
+            wrap.dataset.field = field;
+            
+            options.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = 'shadow-opt';
+                b.textContent = opt.label;
+                b.onclick = () => {
+                    wrap.remove();
+                    addMessage(opt.label, 'user');
+                    botState[field] = opt.label;
+                    userHistory.push({ type: 'options', field, value: opt.label });
+                    setTimeout(() => nextStep(), 400);
+                };
+                wrap.appendChild(b);
+            });
+            
+            if (userHistory.length > 0) {
+                const back = document.createElement('button');
+                back.className = 'shadow-opt';
+                back.textContent = '← НАЗАД';
+                back.style.marginTop = '6px';
+                back.onclick = () => goBack();
+                wrap.appendChild(back);
+            }
+            
+            body.appendChild(wrap);
+            body.scrollTop = body.scrollHeight;
+        }
+        
+        function addInput(field, placeholder, textarea) {
+            const wrap = document.createElement('div');
+            wrap.className = 'bot-input-wrap';
+            
+            const input = document.createElement(textarea ? 'textarea' : 'input');
+            input.className = `bot-input ${textarea ? 'bot-textarea' : ''}`;
+            input.placeholder = placeholder;
+            input.id = `field-${field}-${Date.now()}`;
+            input.name = field;
+            if (!textarea) input.type = 'text';
+            
+            const submit = document.createElement('button');
+            submit.className = 'bot-submit';
+            submit.textContent = '→ ОТПРАВИТЬ ОТВЕТ';
+            
+            submit.onclick = () => {
+                const val = input.value.trim();
+                if (!val) {
+                    input.style.borderColor = 'var(--red)';
+                    return;
+                }
+                wrap.remove();
+                addMessage(val, 'user');
+                botState[field] = val;
+                userHistory.push({ type: 'input', field, value: val });
+                setTimeout(() => nextStep(), 400);
+            };
+            
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !textarea) submit.click();
+            });
+            
+            wrap.appendChild(input);
+            wrap.appendChild(submit);
+            
+            if (userHistory.length > 0) {
+                const back = document.createElement('button');
+                back.className = 'shadow-opt';
+                back.textContent = '← НАЗАД';
+                back.style.marginTop = '6px';
+                back.onclick = () => goBack();
+                wrap.appendChild(back);
+            }
+            
+            body.appendChild(wrap);
+            body.scrollTop = body.scrollHeight;
+            input.focus();
+        }
+        
+        function addConsent(step) {
+            const wrap = document.createElement('div');
+            wrap.className = 'bot-input-wrap';
+            
+            const text = document.createElement('div');
+            text.className = 'shadow-msg bot';
+            text.textContent = step.text;
+            wrap.appendChild(text);
+            
+            const link = document.createElement('a');
+            link.href = step.link;
+            link.style.cssText = 'color: var(--terminal-green); font-size: 11px; text-decoration: underline; margin-bottom: 8px; display: block; cursor: pointer;';
+            link.textContent = '📄 Читать Политику конфиденциальности';
+            link.onclick = (e) => {
+                e.preventDefault();
+                document.getElementById('privacyModal').classList.add('open');
+            };
+            wrap.appendChild(link);
+            
+            const submit = document.createElement('button');
+            submit.className = 'bot-submit';
+            submit.textContent = '✓ СОГЛАСЕН С ПОЛИТИКОЙ';
+            submit.onclick = () => {
+                wrap.remove();
+                addMessage('✓ СОГЛАСЕН С ПОЛИТИКОЙ', 'user');
+                userHistory.push({ type: 'consent', value: 'accepted' });
+                setTimeout(() => nextStep(), 400);
+            };
+            wrap.appendChild(submit);
+            
+            if (userHistory.length > 0) {
+                const back = document.createElement('button');
+                back.className = 'shadow-opt';
+                back.textContent = '← НАЗАД';
+                back.style.marginTop = '6px';
+                back.onclick = () => goBack();
+                wrap.appendChild(back);
+            }
+            
+            body.appendChild(wrap);
+            body.scrollTop = body.scrollHeight;
+        }
+        
+        function addFinal() {
+            const wrap = document.createElement('div');
+            wrap.className = 'bot-input-wrap';
+            
+            const submit = document.createElement('button');
+            submit.className = 'bot-submit';
+            submit.textContent = '📋 СКОПИРОВАТЬ И ОТКРЫТЬ VK';
+            submit.onclick = () => copyAndOpen();
+            wrap.appendChild(submit);
+            
+            const restart = document.createElement('button');
+            restart.className = 'shadow-opt';
+            restart.textContent = '↺ НАЧАТЬ ЗАНОВО';
+            restart.style.marginTop = '6px';
+            restart.onclick = () => resetBot();
+            wrap.appendChild(restart);
+            
+            body.appendChild(wrap);
+            body.scrollTop = body.scrollHeight;
+        }
+        
+        function nextStep() {
+            if (currentStep >= botFlow.length) return;
+            
+            const step = botFlow[currentStep];
+            currentStep++;
+            
+            if (step.type === 'bot') {
+                const text = step.textFn ? step.textFn(botState) : step.text;
+                addMessage(text, 'bot');
+                setTimeout(() => nextStep(), 600);
+            } else if (step.type === 'options') {
+                addOptions(step.options, step.field);
+            } else if (step.type === 'input') {
+                addInput(step.field, step.placeholder, step.textarea);
+            } else if (step.type === 'consent') {
+                addConsent(step);
+            } else if (step.type === 'final') {
+                addFinal();
+            }
+        }
+        
+        function goBack() {
+            if (userHistory.length === 0) return;
+            
+            const lastAction = userHistory.pop();
+            if (lastAction.field) botState[lastAction.field] = '';
+            
+            currentStep--;
+            while (currentStep > 0 && botFlow[currentStep - 1].type === 'bot') {
+                currentStep--;
+            }
+            
+            body.innerHTML = '';
+            currentStep = 0;
+            userHistory.forEach(h => {
+                if (h.type === 'options' || h.type === 'input') {
+                    addMessage(h.value, 'user');
+                } else if (h.type === 'consent') {
+                    addMessage('✓ СОГЛАСЕН С ПОЛИТИКОЙ', 'user');
+                }
+            });
+            
+            userHistory.forEach(h => {
+                if (h.field) botState[h.field] = h.value;
+            });
+            
+            setTimeout(() => nextStep(), 400);
+        }
+        
+        function copyAndOpen() {
+            const text = `🚀 СИГНАЛ С CYBERSLA\n\n📌 Интерес: ${botState.interest}\n📝 Задача: ${botState.task}\n📧 Контакт: ${botState.contact}`;
+            
+            const wrap = body.querySelector('.bot-input-wrap');
+            const submit = wrap.querySelector('.bot-submit');
+            
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    submit.textContent = '✓ СКОПИРОВАНО';
+                    submit.disabled = true;
+                    
+                    const link = document.createElement('a');
+                    link.href = VK_URL;
+                    link.target = '_blank';
+                    link.className = 'vk-link';
+                    link.textContent = '→ ОТКРЫТЬ ДИАЛОГ VK';
+                    wrap.appendChild(link);
+                    
+                    addMessage('[СИСТЕМА] Текст в буфере. Вставь в диалог VK (Ctrl+V).', 'bot');
+                })
+                .catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    
+                    submit.textContent = '✓ СКОПИРОВАНО';
+                    submit.disabled = true;
+                    
+                    const link = document.createElement('a');
+                    link.href = VK_URL;
+                    link.target = '_blank';
+                    link.className = 'vk-link';
+                    link.textContent = '→ ОТКРЫТЬ ДИАЛОГ VK';
+                    wrap.appendChild(link);
+                    
+                    addMessage('[СИСТЕМА] Текст в буфере. Вставь в диалог VK.', 'bot');
+                });
+        }
+        
+        function resetBot() {
+            body.innerHTML = '';
+            currentStep = 0;
+            botState = { interest: '', task: '', contact: '' };
+            userHistory = [];
+            nextStep();
+        }
+        
+        btn.addEventListener('click', () => {
+            win.classList.toggle('open');
+            btn.classList.toggle('active');
+            if (win.classList.contains('open') && body.children.length === 0) {
+                resetBot();
+            }
+        });
+        
+        close.addEventListener('click', () => {
+            win.classList.remove('open');
+            btn.classList.remove('active');
+        });
+        
+        const privacyModal = document.getElementById('privacyModal');
+        const privacyLink = document.getElementById('privacyLink');
+        const privacyClose = document.getElementById('privacyClose');
+        
+        function openPrivacyModal(e) { if (e) e.preventDefault(); privacyModal.classList.add('open'); }
+        function closePrivacyModal() { privacyModal.classList.remove('open'); }
+        
+        privacyLink.addEventListener('click', openPrivacyModal);
+        privacyClose.addEventListener('click', closePrivacyModal);
+        privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacyModal(); });
 
-<h3>// 03. ЗАЧЕМ</h3>
-<p>Единственная цель — ответить на твой запрос. Мы не передаём данные третьим лицам.</p>
-
-<h3>// 04. СКОЛЬКО ХРАНИМ</h3>
-<p>До момента ответа на запрос. После этого данные удаляются в течение 30 дней.</p>
-
-<h3>// 05. ТВОИ ПРАВА (152-ФЗ)</h3>
-<p>Ты имеешь право в любой момент отозвать согласие или потребовать удаления данных — напиши на veterok.breez2024@gmail.com. Мы удалим данные в течение 3 рабочих дней и подтвердим это письмом.</p>
-
-<h3>// 06. БЕЗОПАСНОСТЬ</h3>
-<p>Передача данных по HTTPS. Статистика обрабатывается Яндекс.Метрикой в обезличенном виде.</p>
-
-<h3>// 07. СОГЛАСИЕ</h3>
-<p>Отправляя форму, ты даёшь согласие на обработку персональных данных в соответствии с этим протоколом и 152-ФЗ.</p>
-
-<p>[ ДОКУМЕНТ ДЕЙСТВУЕТ С 16.11.2026 ]</p>
-</div>
-
+        document.querySelectorAll('.cta').forEach(el => {
+            el.addEventListener('click', () => ym(114268588, 'reachGoal', 'cta_click'));
+        });
+        
+        btn.addEventListener('click', () => { 
+            if (win.classList.contains('open')) {
+                ym(114268588, 'reachGoal', 'shadow_open'); 
+            }
+        });
+        
+        document.addEventListener('click', (e) => { 
+            if (e.target.closest('.vk-link')) {
+                ym(114268588, 'reachGoal', 'vk_redirect'); 
+            }
+        });
+    </script>
 </body>
 </html>

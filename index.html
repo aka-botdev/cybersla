@@ -937,5 +937,14 @@
             }
         });
     </script>
+        <div id="consentBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:2px solid #c8102e;padding:16px 24px;z-index:99999;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Courier New',monospace;font-size:13px;color:#9a9aaa">
+  <span>Сайт использует Яндекс.Метрику для анонимной статистики. Нажимая «Принимаю», ты даёшь согласие на обработку данных.</span>
+  <button onclick="acceptMetrika();document.getElementById('consentBanner').style.display='none'" style="padding:8px 16px;background:#c8102e;color:#fff;border:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Принимаю</button>
+</div>
+<script>
+  if (localStorage.getItem('metrika_consent') === 'accepted') {
+    document.getElementById('consentBanner').style.display = 'none';
+  }
+</script>    
 </body>
 </html>

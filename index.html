@@ -240,7 +240,7 @@
             display: flex; align-items: center; justify-content: center;
             opacity: 0; pointer-events: none; transition: opacity 0.3s;
         }
-        .privacy-modal.open { opacity: 1; pointer-events: all; }
+        .privacy-modal.open { opacity: 1; pointer-events: all; } .privacy-modal:not(.open) { display: none; } .privacy-modal:not(.open) { display: none; }
         .privacy-content {
             width: 90%; max-width: 600px; max-height: 80vh;
             background: var(--terminal-bg); border: 2px solid var(--red);
@@ -590,7 +590,7 @@
     <div class="shadow-window" id="shadowWindow">
         <div class="shadow-header">
             <span class="shadow-header-title">ТЕНЬ v3.3 // ВЕБ-БОТ</span>
-           <button class="shadow-close" aria-label="Закрыть">×</button>
+           <button class="shadow-close" id="shadowClose" aria-label="Закрыть">×</button>
         </div>
         <div class="shadow-body" id="shadowBody"></div>
     </div>

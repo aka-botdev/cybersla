@@ -920,22 +920,21 @@
         privacyLink.addEventListener('click', openPrivacyModal);
         privacyClose.addEventListener('click', closePrivacyModal);
         privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacyModal(); });
+document.querySelectorAll('.cta').forEach(el => {
+    el.addEventListener('click', () => { if (typeof ym !== 'undefined') ym(114268588, 'reachGoal', 'cta_click'); });
+});
 
-        document.querySelectorAll('.cta').forEach(el => {
-            el.addEventListener('click', () => ym(114268588, 'reachGoal', 'cta_click'));
-        });
-        
-        btn.addEventListener('click', () => { 
-            if (win.classList.contains('open')) {
-                ym(114268588, 'reachGoal', 'shadow_open'); 
-            }
-        });
-        
-        document.addEventListener('click', (e) => { 
-            if (e.target.closest('.vk-link')) {
-                ym(114268588, 'reachGoal', 'vk_redirect'); 
-            }
-        });
+btn.addEventListener('click', () => { 
+    if (win.classList.contains('open') && typeof ym !== 'undefined') {
+        ym(114268588, 'reachGoal', 'shadow_open'); 
+    }
+});
+
+document.addEventListener('click', (e) => { 
+    if (e.target.closest('.vk-link') && typeof ym !== 'undefined') {
+        ym(114268588, 'reachGoal', 'vk_redirect'); 
+    }
+});
     </script>
         <div id="consentBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:2px solid #c8102e;padding:16px 24px;z-index:99999;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Courier New',monospace;font-size:13px;color:#9a9aaa">
   <span>Сайт использует Яндекс.Метрику для анонимной статистики. Нажимая «Принимаю», ты даёшь согласие на обработку данных.</span>

@@ -17,7 +17,8 @@
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23c8102e'>◈</text></svg>">
 
-    <script type="text/javascript">
+   <script type="text/javascript">
+    if (localStorage.getItem('metrika_consent') === 'accepted') {
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
@@ -25,7 +26,12 @@
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
         })(window, document,'script','https://mc.webvisor.org/metrika/tag_ww.js?id=114268588', 'ym');
         ym(114268588, 'init', {ssr:true, webvisor:true, trackHash:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
-    </script>
+    }
+    function acceptMetrika() {
+        localStorage.setItem('metrika_consent', 'accepted');
+        location.reload();
+    }
+</script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -290,7 +296,6 @@
 </head>
 <body>
 
-    <noscript><div><img src="https://mc.yandex.ru/watch/114268588" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <div class="static-noise"></div>
 

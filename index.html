@@ -554,7 +554,7 @@
 
   <details style="border-bottom:1px solid #2a2a35;padding:16px 0">
     <summary style="cursor:pointer;color:#e0e0e8;font-weight:bold;font-family:'Courier New',monospace">Как получить поддержку?</summary>
-    <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Напишите на veterok.breez2024@gmail.com с темой «Поддержка: [название модуля]». Мы отвечаем в течение 48 часов. Исходники модулей передаются заказчику.</p>
+  <p style="color:#9a9aaa;margin-top:12px;line-height:1.6">Напишите в <a href="https://vk.me/cybersla" target="_blank" style="color:var(--red);text-decoration:none">сообщения сообщества VK</a> с темой «Поддержка: [название модуля]». Мы отвечаем в течение 48 часов. Исходники модулей передаются заказчику.</p>
   </details>
 </section>
 <!-- END FAQ -->
@@ -720,7 +720,7 @@
             link.textContent = '📄 Читать Политику конфиденциальности';
             link.onclick = (e) => {
                 e.preventDefault();
-                document.getElementById('privacyModal').classList.add('open');
+                window.open('/privacy.html', '_blank');
             };
             wrap.appendChild(link);
             
@@ -870,37 +870,24 @@
             nextStep();
         }
         
-        btn.addEventListener('click', () => {
-            win.classList.toggle('open');
-            btn.classList.toggle('active');
-            if (win.classList.contains('open') && body.children.length === 0) {
-                resetBot();
-            }
-        });
-        
+       btn.addEventListener('click', () => {
+    win.classList.toggle('open');
+    btn.classList.toggle('active');
+    if (win.classList.contains('open') && body.children.length === 0) {
+        resetBot();
+    }
+    // Зафиксируем цель в Метрике, если она загружена
+    if (win.classList.contains('open') && typeof ym !== 'undefined') {
+        ym(114268588, 'reachGoal', 'shadow_open');
+    }
+});
         close.addEventListener('click', () => {
             win.classList.remove('open');
             btn.classList.remove('active');
         });
         
-        const privacyModal = document.getElementById('privacyModal');
-        const privacyLink = document.getElementById('privacyLink');
-        const privacyClose = document.getElementById('privacyClose');
-        
-        function openPrivacyModal(e) { if (e) e.preventDefault(); privacyModal.classList.add('open'); }
-        function closePrivacyModal() { privacyModal.classList.remove('open'); }
-        
-        privacyLink.addEventListener('click', openPrivacyModal);
-        privacyClose.addEventListener('click', closePrivacyModal);
-        privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacyModal(); });
 document.querySelectorAll('.cta').forEach(el => {
     el.addEventListener('click', () => { if (typeof ym !== 'undefined') ym(114268588, 'reachGoal', 'cta_click'); });
-});
-
-btn.addEventListener('click', (e) => {
-    if (win.classList.contains('open') && typeof ym !== 'undefined') {
-        ym(114268588, 'reachGoal', 'shadow_open');
-    }
 });
 
 document.addEventListener('click', (e) => { 

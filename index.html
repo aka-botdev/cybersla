@@ -908,7 +908,8 @@ document.addEventListener('click', (e) => {
         ym(114268588, 'reachGoal', 'vk_redirect'); 
     }
 });
-   <div id="consentBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:2px solid #c8102e;padding:16px 24px;z-index:99999;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Courier New',monospace;font-size:13px;color:#9a9aaa;flex-wrap:wrap;">
+  <!-- COOKIE BANNER -->
+<div id="consentBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:2px solid #c8102e;padding:16px 24px;z-index:99999;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Courier New',monospace;font-size:13px;color:#9a9aaa;flex-wrap:wrap;">
   <span style="flex:1;min-width:200px;">Сайт использует Яндекс.Метрику для сбора статистики посещений. Нажимая «Принимаю», вы даёте согласие на обработку данных.</span>
   <div style="display:flex;gap:12px;">
     <button onclick="acceptMetrika();document.getElementById('consentBanner').style.display='none'" style="padding:8px 16px;background:#c8102e;color:#fff;border:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Принимаю</button>
@@ -916,6 +917,7 @@ document.addEventListener('click', (e) => {
   </div>
 </div>
 <script>
+  // Проверяем сохранённое согласие
   if (localStorage.getItem('metrika_consent') === 'accepted') {
     document.getElementById('consentBanner').style.display = 'none';
   } else if (localStorage.getItem('metrika_consent') === 'declined') {
@@ -925,5 +927,7 @@ document.addEventListener('click', (e) => {
     localStorage.setItem('metrika_consent', 'declined');
   }
 </script>
+</body>
+</html>
 </body>
 </html>

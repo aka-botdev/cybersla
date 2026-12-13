@@ -921,16 +921,39 @@ function declineMetrika() {
 <div id="consentBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:2px solid #c8102e;padding:16px 24px;z-index:99999;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Courier New',monospace;font-size:13px;color:#9a9aaa;flex-wrap:wrap;">
   <span style="flex:1;min-width:200px;">Сайт использует Яндекс.Метрику для сбора статистики посещений. Нажимая «Принимаю», вы даёте согласие на обработку данных.</span>
   <div style="display:flex;gap:12px;">
-    <button onclick="acceptMetrika();document.getElementById('consentBanner').style.display='none'" style="padding:8px 16px;background:#c8102e;color:#fff;border:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Принимаю</button>
-    <button onclick="declineMetrika();document.getElementById('consentBanner').style.display='none'" style="padding:8px 16px;background:transparent;color:#9a9aaa;border:1px solid #9a9aaa;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Отклонить</button>
+    <button id="btnAccept" style="padding:8px 16px;background:#c8102e;color:#fff;border:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Принимаю</button>
+    <button id="btnDecline" style="padding:8px 16px;background:transparent;color:#9a9aaa;border:1px solid #9a9aaa;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px">Отклонить</button>
   </div>
 </div>
+
 <script>
-  if (localStorage.getItem('metrika_consent') === 'accepted') {
-    document.getElementById('consentBanner').style.display = 'none';
-  } else if (localStorage.getItem('metrika_consent') === 'declined') {
-    document.getElementById('consentBanner').style.display = 'none';
-  }
+document.addEventListener('DOMContentLoaded', function() {
+    const banner = document.getElementById('consentBanner');
+    const btnAccept = document.getElementById('btnAccept');
+    const btnDecline = document.getElementById('btnDecline');
+
+    // Скрываем, если выбор уже сделан
+    const consent = localStorage.getItem('metrika_consent');
+    if (consent === 'accepted' || consent === 'declined') {
+        banner.style.display = 'none';
+    }
+
+    // Кнопка Принимаю
+    btnAccept.addEventListener('click', function() {
+        localStorage.setItem('metrika_consent', 'accepted');
+        banner.style.display = 'none';
+        // Если Метрика уже грузится в head, просто фиксируем цель
+        if (typeof ym !== 'undefined') {
+            ym(114268588, 'reachGoal', 'cookie_accept');
+        }
+    });
+
+    // Кнопка Отклонить
+    btnDecline.addEventListener('click', function() {
+        localStorage.setItem('metrika_consent', 'declined');
+        banner.style.display = 'none';
+    });
+});
 </script>
 </body>
 </html>

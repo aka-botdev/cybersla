@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slabook — постсоветский кибернуар в книгах</title>
+    <meta name="description" content="Книжный проект Slabook: зины, повести и рассказы в эстетике постсоветского кибернуара. Бетон, неон, плёнка.">
+    <meta name="author" content="Бутенко А.В.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Slabook — постсоветский кибернуар">
+    <meta property="og:description" content="Зины, повести и цифровой шум. Мы не издаём книги — мы консервируем атмосферу.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cybersla.ru/slabook.html">
+    <link rel="canonical" href="https://cybersla.ru/slabook.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23c8102e'>◈</text></svg>">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f; --bg-soft: #12121a; --red: #c8102e; --violet: #6b2d7a;
+            --text: #d4d4d8; --dim: #6b6b7b; --glow: rgba(200, 16, 46, 0.4);
+            --terminal-green: #00ff41; --terminal-bg: #0d1117;
+        }
+        body { background: var(--bg); color: var(--text); font-family: 'Courier New', Consolas, monospace; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .hero { min-height: 70vh; display: flex; align-items: center; position: relative; padding: 80px 0; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px); pointer-events: none; }
+        .tag { color: var(--red); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; opacity: 0.8; }
+        .section-title { font-size: 14px; color: var(--red); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; }
+        .section-heading { font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px; color: #fff; font-weight: 900; letter-spacing: -1px; }
+        .subtitle { font-size: clamp(16px, 2vw, 20px); color: var(--dim); max-width: 700px; line-height: 1.7; }
+        .subtitle span { color: var(--text); }
+        section { padding: 80px 0; position: relative; z-index: 2; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 48px; }
+        .card { padding: 32px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+        .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 10px 40px rgba(200,16,46,0.15); }
+        .card-num { font-size: 48px; font-weight: 900; color: var(--violet); opacity: 0.4; margin-bottom: 16px; }
+        .card h3 { font-size: 22px; margin-bottom: 12px; color: #fff; }
+        .card p { color: var(--dim); font-size: 15px; }
+        .cta { display: inline-block; padding: 14px 32px; background: transparent; border: 1px solid var(--red); color: var(--text); text-decoration: none; font-family: inherit; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; }
+        .cta:hover { background: var(--red); box-shadow: 0 0 30px var(--glow); color: #fff; }
+        .cta-back { border-color: var(--violet); }
+        .cta-back:hover { background: var(--violet); box-shadow: 0 0 30px rgba(107,45,122,0.4); }
+
+        .terminal { margin-top: 48px; background: var(--terminal-bg); border: 1px solid rgba(0,255,65,0.2); border-left: 3px solid var(--terminal-green); font-family: 'Courier New', monospace; overflow: hidden; }
+        .terminal-header { background: rgba(0,255,65,0.1); padding: 8px 16px; border-bottom: 1px solid rgba(0,255,65,0.2); color: var(--terminal-green); font-size: 12px; letter-spacing: 1px; }
+        .terminal-body { padding: 16px; color: var(--dim); font-size: 14px; line-height: 1.8; }
+        .terminal-body p { margin: 0; }
+        .blink { animation: textFlicker 1s infinite; }
+        @keyframes textFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        footer { padding: 40px 0; text-align: center; color: var(--dim); font-size: 13px; border-top: 1px solid rgba(255,255,255,0.05); }
+        footer .sig { color: var(--red); }
+        footer a { color: var(--dim); text-decoration: none; margin: 0 12px; transition: color 0.2s; }
+        footer a:hover { color: var(--terminal-green); }
+
+        @media (max-width: 600px) {
+            section { padding: 60px 0; }
+            .hero { min-height: 60vh; padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <div class="tag">// SLABOOK · SYSTEM ONLINE</div>
+        <h1 class="section-heading">SLABOOK</h1>
+        <p class="subtitle">
+            <span>Бетон. Неон. Плёнка.</span><br>
+            Книжный проект в эстетике постсоветского кибернуара. Зины, повести, цифровой шум. Мы не издаём книги — мы консервируем атмосферу.
+        </p>
+        <div style="margin-top:32px;">
+            <a href="/" class="cta cta-back">← Вернуться в логово</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="section-title">// КОДЕКС</div>
+        <h2 class="section-heading" style="font-size:clamp(24px,3vw,36px);">Правила игры</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-num">01</div>
+                <h3>Никакого глянца</h3>
+                <p>Только Courier New, сканлайны, глитч-разделители и brutalist-рамки. Цвета: чёрный, кровавый, фиолетовый, пепел.</p>
+            </div>
+            <div class="card">
+                <div class="card-num">02</div>
+                <h3>Атмосфера важнее сюжета</h3>
+                <p>Текст должен пахнуть сырым подъездом и озоном серверной. Если не пахнет — переписываем.</p>
+            </div>
+            <div class="card">
+                <div class="card-num">03</div>
+                <h3>Формат свободен</h3>
+                <p>Зин на 10 страниц, повесть на 100, артбук без слов. Главное — чтобы читатель не мог оторваться.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="background:var(--bg-soft);border-top:1px solid rgba(200,16,46,0.2);border-bottom:1px solid rgba(107,45,122,0.2);">
+    <div class="container">
+        <div class="section-title">// КАТАЛОГ</div>
+        <h2 class="section-heading" style="font-size:clamp(24px,3vw,36px);">Что в работе</h2>
+        <div class="grid">
+            <div class="card" style="border-color:var(--violet);">
+                <div class="card-num" style="color:var(--red);">[В РАБОТЕ]</div>
+                <h3>ЗИН №01: ЛОГОВО</h3>
+                <p>Панелька на окраине Калининграда. 3 часа ночи. В подъезде горит одна лампа — остальные разбиты. На стене кто-то написал маркером: "ЛОГОВО". Но не то, которое ты знаешь.</p>
+                <div style="margin-top:16px;font-size:12px;color:var(--terminal-green);display:flex;align-items:center;gap:8px;">
+                    <span style="width:8px;height:8px;background:var(--terminal-green);border-radius:50%;display:inline-block;animation:textFlicker 2s infinite;"></span>
+                    Рулевая пишет текст · Волк готовит вёрстку
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="section-title">// СТАТУС</div>
+        <h2 class="section-heading" style="font-size:clamp(24px,3vw,36px);">Терминал</h2>
+        <div class="terminal">
+            <div class="terminal-header">root@slabook:~# status</div>
+            <div class="terminal-body">
+                <p>> Инициализация проекта... <span style="color:var(--terminal-green)">OK</span></p>
+                <p>> Загрузка визуального кодекса... <span style="color:var(--terminal-green)">OK</span></p>
+                <p>> Подключение Рулевой... <span style="color:var(--terminal-green)">OK</span></p>
+                <p>> Ожидание первого релиза... <span class="blink">_</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 <span class="sig">Slabook</span> // Бетон. Неон. Плёнка.</p>
+        <div style="margin-top:16px;">
+            <a href="/">← Логово</a>
+            <a href="/privacy.html">Политика конфиденциальности</a>
+            <a href="https://vk.com/cybersla" target="_blank">VK</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
